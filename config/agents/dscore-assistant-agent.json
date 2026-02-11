@@ -1,0 +1,28 @@
+{
+  "id": "dscore-assistant-agent",
+  "name": "DScore Assistant Agent",
+  "description": "Default fallback agent for handling unknown intents and general assistance",
+  "version": "1.0.0",
+  "capabilities": ["chat.general", "help.documentation", "help.faq", "assistant.fallback"],
+  "endpoint": "http://localhost:8004/agent/assistant",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "message": {"type": "string"},
+      "context": {"type": "object"}
+    },
+    "required": ["message"]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "response": {"type": "string"}
+    }
+  },
+  "supported_modalities": ["text"],
+  "metadata": {
+    "owner": "GenAI Foundation Team",
+    "environment": "poc",
+    "is_fallback_agent": true
+  }
+}

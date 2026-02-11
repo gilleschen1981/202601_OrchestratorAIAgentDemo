@@ -1,0 +1,57 @@
+{
+  "id": "dscore-mcp-agent",
+  "name": "DSCore MCP Agent",
+  "description": "Agent for DSCore core business operations via MCP protocol. Handles orders, patients, treatments, and other DSCore domain operations.",
+  "version": "1.0.0",
+  "capabilities": [
+    "order.create",
+    "order.read",
+    "order.update",
+    "order.delete",
+    "order.list",
+    "order.analyze",
+    "patient.create",
+    "patient.read",
+    "patient.update",
+    "patient.search",
+    "patient.list",
+    "treatment.create",
+    "treatment.read",
+    "treatment.list"
+  ],
+  "endpoint": "http://localhost:8011/agent/task",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": "string",
+        "description": "User message or command"
+      },
+      "parameters": {
+        "type": "object",
+        "description": "Extracted parameters for the operation"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "result": {
+        "type": "object",
+        "description": "Operation result data"
+      },
+      "message": {
+        "type": "string",
+        "description": "Human-readable result message"
+      }
+    }
+  },
+  "supported_modalities": ["text"],
+  "metadata": {
+    "owner": "GenAI Foundation Team",
+    "environment": "poc",
+    "agent_type": "mcp_client",
+    "priority": "high",
+    "mcp_server": "https://app.getgram.ai/mcp/ds-jru-ds_core_api"
+  }
+}

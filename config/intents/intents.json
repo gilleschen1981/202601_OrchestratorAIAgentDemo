@@ -1,0 +1,234 @@
+{
+  "intents": [
+    {
+      "id": "search_patient",
+      "name": "search_patient",
+      "category": "patient_management",
+      "description": "Search for patients. Triggered when users want to search for patients by name, keywords, or other criteria. Supports fuzzy search queries. This is a search operation that calls the DSCore API search endpoint.",
+      "prerequisite": null,
+      "agent_id": "dscore-mcp-agent",
+      "capabilities": ["patient.search"],
+      "input_template": {
+        "search_query": {"type": "string", "required": true},
+        "limit": {"type": "integer", "required": false}
+      },
+      "output_template": {
+        "patients": "array",
+        "total": "integer"
+      },
+      "examples": [
+        "Search for patient John",
+        "Find patient named Smith",
+        "Look for patient Wang",
+        "Find patients with last name Chen",
+        "Search for patients whose name contains Mike"
+      ],
+      "negative_examples": [
+        "List all patients",
+        "Show patient list",
+        "Get patient P001",
+        "Create patient"
+      ]
+    },
+    {
+      "id": "list_orders",
+      "name": "list_orders",
+      "category": "order_management",
+      "description": "List orders. Triggered when users want to view all orders or search for orders.",
+      "prerequisite": null,
+      "agent_id": "dscore-mcp-agent",
+      "capabilities": ["order.list"],
+      "input_template": {
+        "patient_id": {"type": "string", "required": false},
+        "status": {"type": "string", "required": false},
+        "limit": {"type": "integer", "required": false}
+      },
+      "output_template": {
+        "orders": "array",
+        "total": "integer"
+      },
+      "examples": [
+        "Show all orders",
+        "Order list",
+        "View my orders",
+        "This patient's orders"
+      ],
+      "negative_examples": [
+        "Create order",
+        "What is an order"
+      ]
+    },
+    {
+      "id": "get_order",
+      "name": "get_order",
+      "category": "order_management",
+      "description": "Get order details. Triggered when users want to view a specific order's detailed information, status, or progress.",
+      "prerequisite": "Order ID required",
+      "agent_id": "dscore-mcp-agent",
+      "capabilities": ["order.read"],
+      "input_template": {
+        "order_id": {"type": "string", "required": true}
+      },
+      "output_template": {
+        "order": "object",
+        "status": "string"
+      },
+      "examples": [
+        "View order details",
+        "What's the order status",
+        "This order's progress",
+        "Order information"
+      ],
+      "negative_examples": [
+        "Create order",
+        "How to view orders"
+      ]
+    },
+    {
+      "id": "delete_order",
+      "name": "delete_order",
+      "category": "order_management",
+      "description": "Delete an order. Triggered when users want to delete or remove a specific order from the system.",
+      "prerequisite": "Order ID required",
+      "agent_id": "dscore-mcp-agent",
+      "capabilities": ["order.delete"],
+      "input_template": {
+        "order_id": {"type": "string", "required": true}
+      },
+      "output_template": {
+        "success": "boolean",
+        "message": "string"
+      },
+      "examples": [
+        "Delete order",
+        "Remove this order",
+        "Delete order DAA02XCD",
+        "I want to delete an order",
+        "Remove order from system"
+      ],
+      "negative_examples": [
+        "View order details",
+        "Cancel order",
+        "Create order",
+        "Order list"
+      ]
+    },
+    {
+      "id": "analyze_order",
+      "name": "analyze_order",
+      "category": "order_management",
+      "description": "Analyze order status report. Gets all orders, analyzes each order's state, updateTime, and shipping information to generate an overdue orders report. Specifically counts orders in REQUESTED state with updateTime exceeding 10 days.",
+      "prerequisite": null,
+      "agent_id": "dscore-mcp-agent",
+      "capabilities": ["order.analyze"],
+      "input_template": {
+        "days_threshold": {"type": "integer", "required": false, "description": "Overdue days threshold, default 10 days"}
+      },
+      "output_template": {
+        "total_orders": "integer",
+        "overdue_orders": "array",
+        "overdue_count": "integer",
+        "report": "string"
+      },
+      "examples": [
+        "Analyze order status",
+        "Order overdue report",
+        "View overdue orders",
+        "Which orders have been in requested state for over 10 days",
+        "Generate order analysis report",
+        "Check order processing progress"
+      ],
+      "negative_examples": [
+        "View order details",
+        "Create order",
+        "Order list"
+      ]
+    },
+    {
+      "id": "list_di",
+      "name": "list_di",
+      "category": "digital_impression",
+      "description": "List digital impressions. Triggered when users want to view, browse, or search for digital impression scans.",
+      "prerequisite": null,
+      "agent_id": "dscore-mcp-agent",
+      "capabilities": ["digital_impression.list"],
+      "input_template": {
+        "patient_id": {"type": "string", "required": false},
+        "limit": {"type": "integer", "required": false}
+      },
+      "output_template": {
+        "digital_impressions": "array",
+        "total": "integer"
+      },
+      "examples": [
+        "List digital impressions",
+        "Show all digital impressions",
+        "View DI scans",
+        "This patient's digital impressions",
+        "Show scan records"
+      ],
+      "negative_examples": [
+        "Download digital impression",
+        "Create order",
+        "View order details"
+      ]
+    },
+    {
+      "id": "list_dicom",
+      "name": "list_dicom",
+      "category": "dicom_study",
+      "description": "List DICOM studies. Triggered when users want to view, browse, or search for DICOM imaging studies such as CBCT scans or X-rays.",
+      "prerequisite": null,
+      "agent_id": "dscore-mcp-agent",
+      "capabilities": ["dicom.list"],
+      "input_template": {
+        "patient_id": {"type": "string", "required": false},
+        "limit": {"type": "integer", "required": false}
+      },
+      "output_template": {
+        "dicom_studies": "array",
+        "total": "integer"
+      },
+      "examples": [
+        "List DICOM studies",
+        "Show all DICOM records",
+        "View CBCT scans",
+        "This patient's imaging studies",
+        "Show X-ray records"
+      ],
+      "negative_examples": [
+        "Download DICOM study",
+        "List digital impressions",
+        "View order details"
+      ]
+    },
+    {
+      "id": "dscore_assistant",
+      "name": "dscore_assistant",
+      "category": "assistant",
+      "description": "General assistant for Q&A, help, system introduction, greetings, and any conversational queries not related to specific business operations.",
+      "prerequisite": null,
+      "agent_id": "dscore-assistant-agent",
+      "capabilities": ["chat.general", "help.documentation", "help.faq"],
+      "input_template": {
+        "message": {"type": "string", "required": true}
+      },
+      "output_template": {
+        "response": "string"
+      },
+      "examples": [
+        "Hello",
+        "What can you do?",
+        "Help",
+        "What is DSCore?",
+        "How do I use this system?",
+        "Tell me about your features"
+      ],
+      "negative_examples": [
+        "Search patient John",
+        "Show order details",
+        "Analyze order status"
+      ]
+    }
+  ]
+}
